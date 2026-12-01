@@ -131,9 +131,9 @@ with sync_playwright() as p:
     assert r01_today == "0"
 
     dpage.select_option("#snapshot-selector", "rolling")
-    dpage.wait_for_function("document.querySelector('#tab-runs').innerText.includes('Token')")
+    dpage.wait_for_function("document.querySelector('#meta-cutoff-et').innerText.includes('11:5')")
     dpage.click("#tab-runs")
-    dpage.wait_for_selector("section[aria-label='运行历史与日常模型 Token 账本']")
+    dpage.wait_for_selector("section[aria-label='更新运行日志、来源缺口与日常模型 Token 账本'], section[aria-label='运行历史与日常模型 Token 账本']")
     dpage.screenshot(path=os.path.join(SHOT_DIR, "05_prod_desktop_token_ledger.png"), full_page=False)
 
     record(

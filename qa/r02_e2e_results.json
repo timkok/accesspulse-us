@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R02-TEST-1",
+    "name": "匿名手机端生产链接端到端测试（只读、零溢出、找事件→差异→原文→简报→返回）",
+    "input": "Mobile 390x844 anonymous visit to https://timkok.github.io/accesspulse-us/ + POST write check",
+    "expected": "Zero login, scrollWidth<=390, 4 freshness labels, Old->New diff, primary URL, Brief Basket copy, filter preserved, POST blocked",
+    "actual": "mobile=390/390, href=https://www.uhcprovider.com/en/resource-library/news/2026/medicare-prescription-formulary-updates-2027.html, basket_copied=True, preserved_q=Tysabri, anon_POST_http=405, cloud_run_visible=True",
+    "status": "PASS"
+  },
+  {
+    "id": "R02-SNAPSHOTS-UI",
+    "name": "生产站点双固定快照切换与 Token 账本展示",
+    "input": "Switch Rolling -> R02 (11:30 ET) -> R01 (07:00 ET) -> Runs Tab",
+    "expected": "R02=11:30 ET, R01=07:00 ET (0 today), Token Ledger renders cloud & no-change 0-token runs",
+    "actual": "r02=2026-12-01T11:30:00-05:00, r01=2026-12-01T07:00:00-05:00, r01_today=0, cloud_run_in_prod_json=True",
+    "status": "PASS"
+  },
+  {
+    "id": "R02-TEST-4",
+    "name": "工作日云端日程配置与实跑状态验收",
+    "input": "Inspect GitHub Actions workflows and run history",
+    "expected": "Manual workflow_dispatch run succeeded (更新流程已实跑=true); recurring schedule disabled (云端日程已启用=false)",
+    "actual": "manual_run_conclusion=success (id=46697138661), workflow_state=disabled_manually",
+    "status": "PASS"
+  }
+]

@@ -1,46 +1,29 @@
-# AccessPulse US｜美国制药商业情报工作台 — START_HERE
+# AccessPulse US｜Round 02 — START_HERE
 
-> **研究基准截止时点**：`2026-12-01 07:00 America/New_York`（近 7 天窗口：`2026-11-25` 至 `2026-12-01 07:00 ET`，12/1 标为当日部分覆盖；保留冻结快照 `data/snapshots/snapshot_2026-12-01_0700ET.json` 并支持美东实时滚动更新）  
-> **私密访问状态**：仅本地私密运行（默认绑定 `127.0.0.1:4173`，需 `.access_key` / 会话 Cookie；未公开发布至公网）
-
----
-
-## 1. 最短本地启动与私密访问路径（3 步）
-
-```bash
-# 1) 解压 source.zip 后进入目录并安装依赖（Node >= 20, Python >= 3.10 可选）
-npm install
-
-# 2) 构建前端资源
-npm run build
-
-# 3) 启动私密本地服务（终端将打印带本人访问密钥的一次性登录 URL）
-npm start
-# 示例输出：Owner Private Access URL: http://127.0.0.1:4173/?key=<your-local-key>
-```
-
-- **权限控制说明**：未携带有效 `.access_key` 或 `HttpOnly` 会话 Cookie 访问 `/` 与 `/api/*` 均返回 `HTTP 401`。本运行未将站点部署到公网云托管，以严格遵守私密访问要求。
-- **实时更新入口**：在页面顶部点击「运行实时滚动抓取」，或运行 `npm run ingest:check`；随时可点击「恢复 12/1 07:00 ET 快照」或运行 `npm run ingest:restore` 回到评测基准状态。
+- **免登录手机公开链接**：https://timkok.github.io/accesspulse-us/
+- **最近核验时间**：`2026-12-01T11:56:09-05:00`（云端实跑 `github_actions_morning`；最近完整核查 `2026-12-01T11:55:31-05:00`；`R02` 验收快照截止 `2026-12-01 11:30 ET`；保留 `R01` 历史快照 `2026-12-01 07:00 ET`）
+- **今天最值得点开的一条真实变化（`EVT-2026-019`）**：今日上午 `11:26:57 ET` UnitedHealthcare 更新 2027 年 Medicare Advantage（Non-SNP/D-SNP/C-SNP）及 Standalone PDP 处方目录剔除清单（`2027-01-01` 生效）：移出 `Tysabri`（改推生物类似药 `Tyruko`）、先发 Prolia/Xgeva 生物类似药 `Jubbonti`/`Wyost`（改推互换生物类似药 `Conexxence`/`Stoboclo` 与 `Bomyntra`/`Osenvelt`）、`Qulipta`（改推 `Nurtec`/`Ubrelvy`）等 10 项药物；在网站首页头条卡片点开即可直达 UHC 原文表并一键加入「简报篮」。
+- **云端日程是否已启用**：**尚未启用长期日程（`云端日程已启用: false`，workflow 状态为 `disabled_manually`）**；**更新流程已实跑一次成功**（GitHub Actions Run `46697138661`，`conclusion=success`）。遵照评测要求，仅在您明确指定生产候选后启用（命令：`gh workflow enable weekday-morning-update.yml`）。
 
 ---
 
-## 2. 一条真实事件完整演示（发现变化 → 解释影响 → 定位原文 → 提取简报）
+## 相对 R01 的核心改进与当前限制
 
-以 **`EVT-2026-015`｜CY 2027 Medicare OPPS（340B 按 ASP-28% 支付 + 肉毒毒素 PA 扩围）** 为例：
-1. **发现变化**：在首页「3. 接下来哪些政策需要准备？」或「90天政策时间轴」中定位 **2027-01-01 生效** 的 `CMS-1850-FC`（91 FR 70284）。对比 2022–2026 年恢复的 `ASP + 6%` 基线，CMS 在收集医院采购成本调查（ODACS）后，对非豁免 340B 医院门诊药物重新定案降幅。
-2. **避坑与商业影响（最易误读点）**：媒体与早先摘要常误写草案提出的 `ASP - 33.4%`，但核对联邦公报最终规则 **Section V.C.3** 确认 CMS **最终定案为 `ASP - 28%`**（取消 +6% 加价，修订 42 CFR 419.41(d)&(k)），且明确豁免乡村 SCH、儿童医院与 PPS 豁免肿瘤医院；同时 Section XIX 扩大 OPD 肉毒毒素注射 PA。Market Access 不可将 `ASP - 28%` 外推至诊所 Part B 渠道或豁免肿瘤医院。
-3. **定位原文**：打开详情页「逐项主张与原文定位核验」表，直接点击 `https://www.federalregister.gov/documents/2026/11/06/2026-22739/...` 对应 `91 FR 70284, Sections V.B.6, V.C.3, V.C.8, XIX`。
-4. **提取简报**：详情页底部切换「主管 2 分钟简报」或「Rutgers MBA 案例笔记」，点击「复制文本」即可带走含日期精度、事实/推断标注及外部链接的简报。
-
-*(另一推荐实操：`EVT-2026-006` 追踪 CMS 11/23 公布 IPAY 2028 13 药 MFP 与 11/25 官方 CSV 披露 `Janumet/Ofev/Pomalyst` 将于 2027-12-31 退选的实质更新。)*
+1. **主要改进**：
+   - **免登录手机可用**：部署至 HTTPS 静态公开站点（GitHub Pages），访客手机/桌面浏览器直接打开即可阅读、筛选、查原文、切换双快照（R01 07:00 ET / R02 11:30 ET / 滚动版），**0 登录、0 安装、0 模型 Token**；写入与发布权限仅限仓库所有者与 CI 凭据，匿名 `POST` 被拒绝（HTTP 405）。
+   - **2 分钟晨报路径优化**：首页顶部新增「今天最值得看哪一件事」头条卡片（旧状态 → 新状态、影响产品/计划、为什么现在看）、手机底部固定 5 键导航与多事件「简报篮」（支持主管简报与 Rutgers MBA 笔记一键复制）。
+   - **R02 增量核验与省 Token 流水线**：补充 `12/01 07:00–11:30 ET` 增量（UHC 2027 MA/PDP 剔除、UHC 12/15 转诊简化、Gilead Biktarvy 12/01 优先审评及精确时刻不确定性标注、Capricor 16:30 ET 会期确认）；日常运行先做 SHA-256 哈希比对，来源无变化跳过模型核验（`0` 调用、`0` Token），仅对变更片段按需启用轻量模型（`gemini-2.5-flash-lite`, `thinkingBudget=0`）或确定性规则引擎，并交付 DST 感知的周一至周五 `06:15 ET` 云端调度文件。
+2. **当前限制**：
+   - 云端 GitHub Actions 运行机房 IP 请求 `fda.gov`（Press Announcements 与 Novel Drug Approvals 2026）返回 `HTTP 404`（本机 macOS 可直读 `200`），已于页面「仍有缺口范围」与「更新日志」如实披露，不影响 Federal Register API、CMS 与 UHC 正常核查。
+   - 当前仓库尚未配置 `GEMINI_API_KEY` Secret，因此实跑的云端与本地增量更新自动走确定性规则引擎（`0` 模型 Token）；如后续指定为生产候选并写入该 Secret，可立即启用 `gemini-2.5-flash-lite`（低强度）文本核验。
 
 ---
 
-## 3. 本次交付物目录索引（本 Drive 子文件夹内）
+## 交付物清单（本 R02 Drive 子文件夹）
 
-| 文件 / 目录 | 说明 | 相对路径 |
+| 文件 / 目录 | 说明 | 路径 |
 | :--- | :--- | :--- |
-| **运行身份与参数清单** | 模型、平台、模式、推理强度、工具、时间及权限核验（已脱敏） | [`run_manifest.json`](./run_manifest.json) |
-| **完整可恢复源码快照** | React + Vite + TypeScript 前端、Node 私密服务、采集管道与测试脚本（已排除 `node_modules`、`dist`、`.access_key`） | [`source.zip`](./source.zip) |
-| **正式数据快照与开放导出** | 事件（JSON/CSV）、主张与原文定位（JSON/CSV）、CMS MFP 31 药汇总（JSON/CSV）、运行日志及 `2026-12-01 07:00 ET` 冻结快照 | [`data/`](./data/) |
-| **验收测试报告与截图证据** | 测试项 ①–⑦ 的完整输入/预期/实测记录及桌面/手机/详情截图 | [`qa/QA_TEST_REPORT.md`](./qa/QA_TEST_REPORT.md) |
+| **运行身份与参数清单** | 含日常模型策略、Token 账本、日程与权限核验 | [`run_manifest.json`](./run_manifest.json) |
+| **完整可恢复源码快照** | 前端、私密/公开双模式、增量脚本、GitHub Actions 调度 YAML 与 QA 脚本 | [`source.zip`](./source.zip) |
+| **双快照与开放数据** | R01 07:00 ET 快照、R02 11:30 ET 快照、滚动库、哈希表与 CSV 导出 | [`data/`](./data/) |
+| **R02 验收报告与实测截图** | 手机匿名/真实更新/隔离失败/日程验收实测记录与线上截图 | [`qa/R02_QA_REPORT.md`](./qa/R02_QA_REPORT.md) |

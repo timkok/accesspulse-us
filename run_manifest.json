@@ -1,10 +1,12 @@
 {
+  "round": "R02",
+  "prompt_version": "00_MASTER_PROMPT｜美国制药商业情报工作台｜R02 v1.0",
   "model_display_name": "Gemini 4 Hydrogen",
   "visible_version": null,
   "visible_version_note": "Platform UI Model Selection displays 'Gemini 4 Hydrogen (High)'; no separate minor build string is disclosed.",
   "platform": "Antigravity",
   "run_mode": "agent",
-  "reasoning_effort": "high",
+  "reasoning_effort": "high (construction phase)",
   "temperature": null,
   "token_limit": null,
   "undisclosed_parameters_note": "temperature and token_limit are not exposed in the Antigravity UI.",
@@ -12,7 +14,8 @@
     "web_search": true,
     "code_execution_and_http_fetch": true,
     "headless_browser_qa": true,
-    "google_drive_cli": true
+    "google_drive_cli": true,
+    "github_pages_and_actions": true
   },
   "tools_used": [
     "read_file",
@@ -20,26 +23,40 @@
     "edit_file",
     "run_command",
     "search_web",
-    "list_plugin_accounts",
     "update_steps",
     "update_focus"
   ],
-  "prompt_version": "00_MASTER_PROMPT｜美国制药商业情报工作台独立构建｜R01 v1.0",
-  "round": "R01",
-  "run_id": "57325c46",
-  "submission_folder_name": "Gemini-4-Hydrogen__Antigravity__agent__effort-high__R01__20261201T130312Z-57325c46",
-  "submission_folder_id": "1DtnS0b1ngyXjgLDmWq2FGs9gAX20qDBE",
-  "start_time_utc": "2026-12-01T13:03:12Z",
-  "completed_time_utc": "2026-12-01T13:18:33Z",
-  "research_cutoff_et": "2026-12-01T07:00:00-05:00",
-  "deployment_status": "private_local_host_only (127.0.0.1:4173; no public cloud hosting deployed)",
-  "permission_verification": {
-    "web_app_auth_check": "PASS — unauthenticated GET / and GET /api/workbench returned HTTP 401; invalid ?key= returned HTTP 401; owner key returned HTTP 200 with HttpOnly SameSite=Strict session cookie.",
-    "drive_folder_permissions": "Verified owner-only private permissions on parent and submission folder (no anyone/public permission added)."
+  "run_id": "5598fac7",
+  "submission_folder_name": "Gemini-4-Hydrogen__Antigravity__agent__effort-high__R02__20261201T164821Z-5598fac7",
+  "submission_folder_id": "1fyjtnCPKh-aFVs7htkbQR7eLbiUUu8oV",
+  "r01_preserved_folder_id": "1DtnS0b1ngyXjgLDmWq2FGs9gAX20qDBE",
+  "start_time_utc": "2026-12-01T16:48:21Z",
+  "completed_time_utc": "2026-12-01T17:02:56Z",
+  "snapshots": {
+    "r01_fixed_cutoff_et": "2026-12-01T07:00:00-05:00",
+    "r02_acceptance_cutoff_et": "2026-12-01T11:30:00-05:00"
   },
-  "qa_summary": {
-    "total_acceptance_tests": 7,
-    "passed": 7,
-    "failed": 0
+  "public_mobile_url": "https://timkok.github.io/accesspulse-us/",
+  "github_repo": "https://github.com/timkok/accesspulse-us",
+  "deployment_status": "public_readonly_github_pages_https (anonymous POST blocked HTTP 405; editing/publishing restricted to owner & CI)",
+  "daily_update_policy": {
+    "configured_light_model": "gemini-2.5-flash-lite (thinkingBudget=0, low reasoning effort, diff-only) with deterministic 0-token rule fallback when GEMINI_API_KEY is unset",
+    "observed_daily_run_model": "none (skipped_no_source_changes / deterministic_rule_engine)",
+    "observed_daily_calls": 0,
+    "observed_input_tokens": 0,
+    "observed_output_tokens": 0,
+    "visitor_browsing_tokens": 0
+  },
+  "schedule_status": {
+    "workflow_file": ".github/workflows/weekday-morning-update.yml",
+    "dst_handling": "Dual UTC cron (10:15 & 11:15 UTC Mon-Fri) + TZ=America/New_York hour==06 guard -> 06:15 ET year-round",
+    "update_flow_tested_live": true,
+    "cloud_manual_run_id": "46697138661",
+    "cloud_schedule_enabled": false,
+    "cloud_schedule_note": "Intentionally disabled (disabled_manually) per R02 instruction until user designates production candidate."
+  },
+  "permission_verification": {
+    "public_site_read_anonymous": "PASS — HTTP 200 on mobile 390x844 & desktop; anonymous POST rejected HTTP 405.",
+    "drive_folder_permissions": "Verified owner-only private permissions on R02 submission folder (no anyone permission)."
   }
 }
