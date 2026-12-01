@@ -1,0 +1,158 @@
+[
+  {
+    "run_id": "RUN-20261201-1130ET",
+    "started_at_et": "2026-12-01T11:22:00-05:00",
+    "completed_at_et": "2026-12-01T11:30:00-05:00",
+    "published_at_et": "2026-12-01T11:55:00-05:00",
+    "status": "partial_failure",
+    "status_label": "部分成功（3 个 WAF 403/动态渲染源已标记缺口）",
+    "mode": "r02_acceptance_snapshot",
+    "coverage_window": "2026-11-25 00:00 ET — 2026-12-01 11:30 ET（保留 R01 07:00 ET 历史快照）",
+    "sources_checked": [
+      {
+        "name": "Federal Register API (2026-12-01 CMS/FDA)",
+        "status": "ok",
+        "http": 200,
+        "note": "0 new docs published Dec 1"
+      },
+      {
+        "name": "CMS Newsroom & MFP 20261125 CSV",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "FDA Novel Approvals 2026 & Press Announcements",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "UHC Provider Dec 1 08:00-11:27 ET HTML & PDFs",
+        "status": "ok",
+        "http": 200,
+        "note": "Captured 2027 MA/PDP removals & Dec 15 referral change"
+      },
+      {
+        "name": "SEC EDGAR Submissions",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "Gilead Newsroom Dynamic Feed",
+        "status": "partial_time_uncertain",
+        "http": 200,
+        "note": "Date Dec 1 corroborated; exact HH:MM ET unverified"
+      },
+      {
+        "name": "Medicaid.gov & Vertex/Coherus IR",
+        "status": "failed_waf",
+        "http": 403,
+        "note": "Akamai/IR WAF 403; corroborated via secondary filings"
+      }
+    ],
+    "events_added": 3,
+    "events_updated": 1,
+    "duplicates_skipped": 2,
+    "today_new_count": 3,
+    "is_frozen_snapshot": true,
+    "llm_telemetry": {
+      "verification_mode": "construction_phase_research (not daily lightweight loop)",
+      "model": "Gemini 4 Hydrogen (construction) / daily loop uses flash-lite or deterministic rules",
+      "reasoning_effort": "high (construction)",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "skipped_steps": [
+        "N/A (R02 initial acceptance baseline build)"
+      ]
+    }
+  },
+  {
+    "run_id": "RUN-20261201-0700ET",
+    "started_at_et": "2026-12-01T06:52:00-05:00",
+    "completed_at_et": "2026-12-01T07:00:00-05:00",
+    "status": "partial_failure",
+    "status_label": "部分成功（3 个 WAF 403 源已降级记录缺口）",
+    "mode": "benchmark_snapshot",
+    "coverage_window": "2026-11-25 00:00 ET — 2026-12-01 07:00 ET (12/1 当日部分覆盖；含未来 90 天及关键基线)",
+    "sources_checked": [
+      {
+        "name": "Federal Register API & Public Inspection",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "CMS Newsroom & Selected Drug MFP ZIP/PDF",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "FDA Novel Approvals 2026 & Press Announcements",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "SEC EDGAR Submissions (VRTX/CHRS/CAPR)",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "UHC Provider PDF Bulletins (Nov 17 / Nov 20)",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "Medicaid.gov SMD PDF",
+        "status": "failed_waf",
+        "http": 403,
+        "note": "Akamai WAF 403; corroborated via legal briefs"
+      },
+      {
+        "name": "Vertex & Coherus IR Portals",
+        "status": "failed_waf",
+        "http": 403,
+        "note": "IR WAF 403; checked SEC EDGAR + news wires"
+      }
+    ],
+    "events_added": 18,
+    "events_updated": 2,
+    "duplicates_skipped": 15,
+    "today_new_count": 0,
+    "is_frozen_snapshot": true
+  },
+  {
+    "run_id": "RUN-20261130-1800ET",
+    "started_at_et": "2026-11-30T17:55:00-05:00",
+    "completed_at_et": "2026-11-30T18:00:00-05:00",
+    "status": "success",
+    "status_label": "完整成功",
+    "mode": "scheduled_evening_sync",
+    "coverage_window": "2026-11-24 00:00 ET — 2026-11-30 18:00 ET",
+    "sources_checked": [
+      {
+        "name": "Federal Register API",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "CMS Newsroom & MFP Files",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "FDA Novel Approvals & Press",
+        "status": "ok",
+        "http": 200
+      },
+      {
+        "name": "SEC EDGAR",
+        "status": "ok",
+        "http": 200
+      }
+    ],
+    "events_added": 2,
+    "events_updated": 1,
+    "duplicates_skipped": 4,
+    "today_new_count": 2,
+    "is_frozen_snapshot": false
+  }
+]

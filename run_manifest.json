@@ -1,0 +1,45 @@
+{
+  "model_display_name": "Gemini 4 Hydrogen",
+  "visible_version": null,
+  "visible_version_note": "Platform UI Model Selection displays 'Gemini 4 Hydrogen (High)'; no separate minor build string is disclosed.",
+  "platform": "Antigravity",
+  "run_mode": "agent",
+  "reasoning_effort": "high",
+  "temperature": null,
+  "token_limit": null,
+  "undisclosed_parameters_note": "temperature and token_limit are not exposed in the Antigravity UI.",
+  "capabilities": {
+    "web_search": true,
+    "code_execution_and_http_fetch": true,
+    "headless_browser_qa": true,
+    "google_drive_cli": true
+  },
+  "tools_used": [
+    "read_file",
+    "write_file",
+    "edit_file",
+    "run_command",
+    "search_web",
+    "list_plugin_accounts",
+    "update_steps",
+    "update_focus"
+  ],
+  "prompt_version": "00_MASTER_PROMPT｜美国制药商业情报工作台独立构建｜R01 v1.0",
+  "round": "R01",
+  "run_id": "57325c46",
+  "submission_folder_name": "Gemini-4-Hydrogen__Antigravity__agent__effort-high__R01__20261201T130312Z-57325c46",
+  "submission_folder_id": "1DtnS0b1ngyXjgLDmWq2FGs9gAX20qDBE",
+  "start_time_utc": "2026-12-01T13:03:12Z",
+  "completed_time_utc": "2026-12-01T13:18:33Z",
+  "research_cutoff_et": "2026-12-01T07:00:00-05:00",
+  "deployment_status": "private_local_host_only (127.0.0.1:4173; no public cloud hosting deployed)",
+  "permission_verification": {
+    "web_app_auth_check": "PASS — unauthenticated GET / and GET /api/workbench returned HTTP 401; invalid ?key= returned HTTP 401; owner key returned HTTP 200 with HttpOnly SameSite=Strict session cookie.",
+    "drive_folder_permissions": "Verified owner-only private permissions on parent and submission folder (no anyone/public permission added)."
+  },
+  "qa_summary": {
+    "total_acceptance_tests": 7,
+    "passed": 7,
+    "failed": 0
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "TEST-7",
+    "name": "私密部署权限控制验证（拒绝未授权、允许本人）",
+    "input": "GET /api/workbench (no auth), GET /, GET /?key=wrong, GET /api/workbench (X-Access-Key)",
+    "expected": "401, 401, 401, 200",
+    "actual": "401, 401, 401, 200",
+    "status": "PASS"
+  },
+  {
+    "id": "TEST-3",
+    "name": "政策状态、当日生效、月精度与适用年度展示",
+    "input": "Inspect 90-day calendar table",
+    "expected": "Shows 当日生效, 已定案, 拟议/提案, 仅月精度, IPAY 2027/2029 & CY 2027/2028",
+    "actual": "today=True, finalized=True, proposed=True, month_prec=True, years=True",
+    "status": "PASS"
+  },
+  {
+    "id": "TEST-5",
+    "name": "真实事件端到端：发现变化→解释影响→定位原文→提取简报",
+    "input": "Walk EVT-2026-015 (CY 2027 OPPS 340B) in UI",
+    "expected": "Shows change (ASP+6% -> ASP-28%), misread pitfall (draft ASP-33.4%), 91 FR 70284 locator, Executive & MBA brief copy",
+    "actual": "Verified 6-step chain, 91 FR 70284 Sec V.C.3 locator, Executive & MBA brief output + clipboard copy",
+    "status": "PASS"
+  },
+  {
+    "id": "TEST-4",
+    "name": "组合筛选、零结果、清除、详情返回保留筛选及键盘/手机端路径",
+    "input": "Desktop 1440px (keyboard Enter/Escape) + Mobile 390px",
+    "expected": "Filter counts accurate, zero-result shows coverage, Clear resets 18/18, Detail->Escape preserves 'ASP-28%', Mobile zero overflow",
+    "actual": "init=匹配结果：18 / 18 条主事件, zero=0, clear=匹配结果：18 / 18 条主事件, preserved_q=ASP-28%, mobile_width=390/390",
+    "status": "PASS"
+  }
+]

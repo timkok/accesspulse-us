@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.access_key
+source.zip
+__pycache__/
+*.pyc
+.DS_Store

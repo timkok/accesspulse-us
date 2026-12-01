@@ -1,0 +1,56 @@
+name: Weekday Morning Update (Before 07:00 America/New_York)
+
+on:
+  # Dual UTC crons cover both EDT (UTC-4) and EST (UTC-5) at 06:15 America/New_York Mon-Fri
+  schedule:
+    - cron: '15 10 * * 1-5'
+    - cron: '15 11 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  morning-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DST-aware 06:15 America/New_York Guard
+        id: tz_guard
+        run: |
+          ET_HOUR=$(TZ=America/New_York date +%H)
+          ET_DOW=$(TZ=America/New_York date +%u)
+          echo "Current America/New_York time: $(TZ=America/New_York date '+%Y-%m-%d %H:%M:%S %Z')"
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$ET_HOUR" != "06" ] || [ "$ET_DOW" -gt 5 ]; }; then
+            echo "run=false" >> $GITHUB_OUTPUT
+            echo "Skipping non-06:xx ET cron slot (DST guard)."
+          else
+            echo "run=true" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.tz_guard.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.tz_guard.outputs.run == 'true'
+        with:
+          node-version: '22'
+
+      - name: Run token-saving daily update check
+        if: steps.tz_guard.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LIGHT_MODEL: gemini-2.5-flash-lite
+        run: node pipeline/daily_update.mjs --ci
+
+      - name: Commit updated public/data if changed
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/workbench_db.json data/source_hashes.json public/data/workbench_db.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): weekday morning ET update"
+            git push
+          fi
