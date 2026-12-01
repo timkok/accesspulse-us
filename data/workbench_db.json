@@ -3,16 +3,16 @@
     "product_name": "AccessPulse US",
     "snapshot_id": "SNAP-2026-12-01-1130ET",
     "round": "R02",
-    "cutoff_et": "2026-12-01T11:55:31-05:00",
+    "cutoff_et": "2026-12-01T11:56:09-05:00",
     "cutoff_utc": "2026-12-01T16:30:00Z",
-    "published_at_et": "2026-12-01T11:55:31-05:00",
+    "published_at_et": "2026-12-01T11:56:09-05:00",
     "seven_day_window_start_et": "2026-11-25",
-    "seven_day_window_end_et": "2026-12-01T11:55:31-05:00",
+    "seven_day_window_end_et": "2026-12-01T11:56:09-05:00",
     "ninety_day_window_end_et": "2027-03-01",
     "last_full_success_et": "2026-12-01T11:55:31-05:00",
-    "last_run_et": "2026-12-01T11:55:31-05:00",
-    "last_run_status": "success",
-    "gap_summary": "本轮全部检查来源 HTTP 200 正常；已知 WAF 历史源（Medicaid.gov/Vertex/Coherus IR）沿用前序缺口说明。",
+    "last_run_et": "2026-12-01T11:56:09-05:00",
+    "last_run_status": "partial_failure",
+    "gap_summary": "本轮失败/受限来源：FDA Press Announcements (HTTP 404)；FDA Novel Drug Approvals 2026 (HTTP 404)（已保留其余已核实来源内容）",
     "coverage_note": "已核查 Federal Register (12/01 0 条 CMS/FDA)、CMS Newsroom/MFP CSV、FDA 审批与公告、UHC 12/01 08:00–11:27 ET 官网公告（新增 2027 MA/PDP 目录剔除 10 药与 12/15 专科转诊简化）及 SEC EDGAR。"
   },
   "events": [
@@ -3021,6 +3021,69 @@
     }
   ],
   "pipeline_runs": [
+    {
+      "run_id": "RUN-1796144170570",
+      "started_at_et": "2026-12-01T11:56:09-05:00",
+      "completed_at_et": "2026-12-01T11:56:09-05:00",
+      "status": "partial_failure",
+      "status_label": "部分成功（保留未失败源更新）",
+      "mode": "github_actions_morning",
+      "coverage_window": "2026-12-01 — 2026-12-01T11:56:09-05:00",
+      "sources_checked": [
+        {
+          "name": "Federal Register API (CMS/FDA)",
+          "status": "ok",
+          "http": 200,
+          "note": "Hash unchanged; skipped diff extraction"
+        },
+        {
+          "name": "CMS Newsroom",
+          "status": "ok",
+          "http": 200,
+          "note": "Index hash unchanged; skipped model read"
+        },
+        {
+          "name": "FDA Press Announcements",
+          "status": "failed",
+          "http": 404,
+          "note": "HTTP 404"
+        },
+        {
+          "name": "FDA Novel Drug Approvals 2026",
+          "status": "failed",
+          "http": 404,
+          "note": "HTTP 404"
+        },
+        {
+          "name": "UHC Medicare 2027 Formulary",
+          "status": "ok",
+          "http": 200,
+          "note": "Index hash unchanged; skipped model read"
+        }
+      ],
+      "events_added": 0,
+      "events_updated": 0,
+      "duplicates_skipped": 0,
+      "today_new_count": 1,
+      "is_frozen_snapshot": false,
+      "published_at_et": "2026-12-01T11:56:09-05:00",
+      "llm_telemetry": {
+        "verification_mode": "skipped_no_source_changes",
+        "model": "none (skipped)",
+        "reasoning_effort": "none",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "skipped_steps": [
+          "diff_extraction",
+          "lightweight_llm_verification",
+          "brief_regeneration",
+          "Federal Register API (CMS/FDA) (hash unchanged)",
+          "CMS Newsroom (hash unchanged)",
+          "UHC Medicare 2027 Formulary (hash unchanged)"
+        ]
+      }
+    },
     {
       "run_id": "RUN-1796144133221",
       "started_at_et": "2026-12-01T11:55:31-05:00",
