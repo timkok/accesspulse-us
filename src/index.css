@@ -668,10 +668,14 @@ th {
     padding-right: 14px;
   }
   .main-content {
-    padding-bottom: 84px;
+    padding-bottom: 88px;
   }
   .nav-tabs {
     display: none;
+  }
+  .field input,
+  .field select {
+    font-size: 16px;
   }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -690,7 +694,7 @@ th {
     right: 0;
     background: #ffffff;
     border-top: 1px solid var(--border-strong);
-    z-index: 40;
+    z-index: 50;
     box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
   }
   .mobile-nav-btn {
